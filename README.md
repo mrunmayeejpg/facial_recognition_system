@@ -1,99 +1,104 @@
-# AI Face Recognition Attendance System
+# 🎥 AI-Based Face Recognition Attendance System
 
-## Overview
-This project is an **AI-powered face recognition attendance system**. It automatically detects and identifies faces from a camera feed and marks attendance in a CSV file (one per day).  
+An **offline, high-accuracy facial recognition attendance system** built using **Deep Learning face embeddings**.  
+The system detects faces via webcam, matches them against a registered dataset, and marks attendance **only once per 24 hours** with duplicate prevention.
 
-It is designed for **educational purposes, college projects, and small-scale office/classroom attendance automation**.  
-
-**Key Features:**
-- Detects and recognizes faces using DeepFace (ArcFace/Facenet backend)
-- Marks attendance only for recognized individuals
-- Handles unknown faces safely (labels them as `Unknown`)
-- Maintains a daily attendance CSV log
-- Easy to set up with a structured dataset
-
----
-## Dataset Structure
-
-The dataset must follow this structure:
-
-dataset/
-├── person1/
-│ ├── img1.jpg
-│ ├── img2.jpg
-│ ├── img3.jpg
-│ ├── img4.jpg
-│ ├── img5.jpg
-├── person2/
-│ ├── img1.jpg
-│ ├── img2.jpg
-│ ├── img3.jpg
-│ ├── img4.jpg
-│ ├── img5.jpg
-
-
-**Rules:**
-- Minimum **5 front-facing images per person**
-- **Good lighting** and **no filters**
-- **No group photos**
-- DeepFace handles resizing automatically
+This project focuses on **accuracy first**, making it suitable for real-world use cases such as classrooms, offices, labs, and secure environments.
 
 ---
 
-## Installation
+## 🚀 Features
 
-**1. Clone the repository:**
+✅ High-accuracy face recognition using **DeepFace (VGG-Face embeddings)**  
+✅ Offline operation (no internet required after setup)  
+✅ Duplicate attendance prevention (24-hour cooldown)  
+✅ Automatic face detection using **RetinaFace**  
+✅ Unknown face detection alerts  
+✅ Fast recognition after initial embedding generation  
+✅ Modular and scalable architecture  
+✅ CSV-based attendance logging  
+✅ Google Sheets sync ready (optional extension)
+
+---
+
+## 🧠 How It Works
+
+1. **Face Registration**
+   - Capture multiple images per person using `face_capture.py`
+   - Images are stored as:
+     ```
+     dataset/
+       ├── person_1/
+       ├── person_2/
+       └── person_n/
+     ```
+
+2. **Embedding Generation**
+   - On first run, DeepFace generates face embeddings and caches them
+   - Subsequent runs are much faster
+
+3. **Live Recognition**
+   - Webcam feed is captured
+   - Face detected using RetinaFace
+   - Face matched against embeddings using cosine similarity
+
+4. **Attendance Logic**
+   - Attendance is marked only once per person every 24 hours
+   - Duplicate entries are skipped with terminal feedback
+
+---
+
+## 🧰 Tech Stack
+
+- **Language**: Python 3.10
+- **Computer Vision**: OpenCV
+- **Face Recognition**: DeepFace (VGG-Face)
+- **Face Detection**: RetinaFace
+- **Deep Learning**: TensorFlow / Keras
+- **Data Storage**: CSV
+- **Optional Cloud Sync**: Google Sheets API
+- **Environment**: Virtual Environment (venv)
+
+---
+
+
+
+## 🛠 Installation & Setup
+
+### 1️⃣ Clone the Repository
 ```bash
-git clone <your_repo_url>
-cd <repo_name>
-
-
-2. Set up a virtual environment (recommended):
-
+git clone https://github.com/yourusername/ai-face-attendance.git
+cd ai-face-attendance
+2️⃣ Create Virtual Environment
+bash
+Copy code
 python -m venv venv
-# Windows
-venv\Scripts\activate
-# Linux / macOS
+Activate:
+
+Windows
+
+powershell
+Copy code
+.\venv\Scripts\Activate.ps1
+Linux / macOS
+
+bash
+Copy code
 source venv/bin/activate
-
-
-3. Install dependencies:
-
-pip install --upgrade pip
-pip install numpy==1.26.4 --prefer-binary
-pip install opencv-python tensorflow==2.13.0 deepface pandas gspread oauth2client
-
-
-⚠️ Important: Do not install other packages or upgrade TensorFlow.
-
-Usage
-
-Prepare your dataset as described above.
-
-Run the recognition script:
-
+3️⃣ Install Dependencies
+bash
+Copy code
+pip install -r requirements.txt
+▶️ Usage
+Capture Face Images
+bash
+Copy code
+python face_capture.py
+Start Attendance System
+bash
+Copy code
 python recognition.py
+Press q to exit
 
+Attendance is logged in attendance.csv
 
-A webcam window will open:
-
-Recognized faces will have a green bounding box with the name
-
-Unknown faces will be labeled as Unknown
-
-Attendance is automatically recorded in attendance/YYYY-MM-DD.csv
-
-Press Q to quit.
-
-Attendance CSV Example
-Name,Time
-Mrunmayee,10:35:12
-Pravin,10:36:05
-
-Notes
-
-Recognition uses DeepFace embeddings, so accuracy depends on dataset quality.
-
-The system does not include liveness/blink detection in this version.
-
-Daily attendance files are stored in the attendance/ folder automatically.
