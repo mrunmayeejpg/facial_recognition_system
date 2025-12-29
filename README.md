@@ -4,7 +4,6 @@ An **offline, high-accuracy facial recognition attendance system** built using *
 The system detects faces via webcam, matches them against a registered dataset, and marks attendance **only once per 24 hours** with duplicate prevention.
 
 This project focuses on **accuracy first**, making it suitable for real-world use cases such as classrooms, offices, labs, and secure environments.
-
 ---
 
 ## 🚀 Features
